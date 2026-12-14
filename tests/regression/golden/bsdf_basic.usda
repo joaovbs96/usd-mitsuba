@@ -1,0 +1,429 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary mitsuba = {
+            string[] dropped = ["line 3: a roughdiffuse bsdf (Oren-Nayar) is rendered as a Lambertian diffuse surface", "line 9: the Beckmann distribution is rendered with OpenPBR's GGX; its alpha is mapped to the GGX alpha that fits the cosine-weighted lobe best (alpha / 1.1), and the tail is longer", "line 13: the Beckmann distribution is rendered with OpenPBR's GGX; its alpha is mapped to the GGX alpha that fits the cosine-weighted lobe best (alpha / 1.1), and the tail is longer", "the scene has no supported sensor, so no camera is authored"]
+            string version = "3.0.0"
+        }
+    }
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Scene"
+{
+    def Scope "Materials"
+    {
+        def Material "Default"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Default/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.5) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Matte"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Matte/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.2, 0.4, 0.6) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Clay"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Clay/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5271151, 0.2158605, 0.051269457) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Glass"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Glass/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1, 1, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_ior = 1.3326309
+                float inputs:specular_roughness = 0
+                float inputs:transmission_weight = 1
+                token outputs:surface
+            }
+        }
+
+        def Material "Frosted"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Frosted/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1, 1, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_ior = 1.5041833
+                float inputs:specular_roughness = 0.4472136
+                float inputs:transmission_weight = 1
+                token outputs:surface
+            }
+        }
+
+        def Material "Pane"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Pane/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1, 1, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                bool inputs:geometry_thin_walled = 1
+                float inputs:specular_ior = 1.5041833
+                float inputs:specular_roughness = 0
+                float inputs:transmission_weight = 1
+                token outputs:surface
+            }
+        }
+
+        def Material "Gold"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Gold/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.9666628, 0.8021901, 0.33614036) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:base_metalness = 1
+                color3f inputs:specular_color = (0.9841194, 0.99845016, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_roughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Brushed"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Brushed/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.9280475, 0.91780454, 0.9189087) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:base_metalness = 1
+                color3f inputs:specular_color = (0.8823301, 0.91028565, 0.94122815) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_roughness = 0.4421622
+                float inputs:specular_roughness_anisotropy = 0.8333333
+                token outputs:surface
+            }
+        }
+
+        def Material "Mirror"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Mirror/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1, 1, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:base_metalness = 1
+                float inputs:specular_roughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Toy"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Toy/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.09954018, 0.4977009, 0.09954018) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_ior = 1.4895874
+                float inputs:specular_roughness = 0
+                float inputs:specular_weight = 1
+                token outputs:surface
+            }
+        }
+
+        def Material "Satin"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Satin/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.28323725, 0.28323725, 0.28323725) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_ior = 1.4895874
+                float inputs:specular_roughness = 0.36927447
+                float inputs:specular_weight = 1
+                token outputs:surface
+            }
+        }
+
+        def Material "Ghost"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Ghost/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                float inputs:geometry_opacity = 0
+                token outputs:surface
+            }
+        }
+    }
+
+    def Scope "Shapes"
+    {
+        def Mesh "MatteShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Matte>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "ClayShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Clay>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "GlassShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Glass>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "FrostedShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Frosted>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "PaneShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Pane>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "GoldShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Gold>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "BrushedShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Brushed>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "MirrorShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Mirror>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "ToyShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Toy>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "SatinShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Satin>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "GhostShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Ghost>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+    }
+}
+

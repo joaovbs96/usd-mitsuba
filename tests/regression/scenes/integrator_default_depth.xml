@@ -1,0 +1,9 @@
+<scene version="3.0.0">
+  <!-- A path integrator without max_depth (the default is -1, unlimited) authors no hint. -->
+  <integrator type="path"/>
+  <sensor type="perspective">
+    <float name="fov" value="40"/>
+    <film type="hdrfilm"><integer name="width" value="64"/><integer name="height" value="64"/></film>
+  </sensor>
+  <shape type="cube"/>
+</scene>

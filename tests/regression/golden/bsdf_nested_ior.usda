@@ -1,0 +1,272 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary mitsuba = {
+            string[] dropped = ["line 7: int_ior / ext_ior 0.763 is below 1: read as a bubble of air in a material of index 1.31; specular_ior is 1, the bubble's own index, as renderers that track nested dielectrics expect; one that does not shows no surface there", "line 9: ext_ior 1.33 is not the ambient air or vacuum: specular_ior is the interior's own index, int_ior 1.5, as renderers that track nested dielectrics expect (they divide it by the enclosing material's index); one that does not sees it against air", "line 11: int_ior / ext_ior 0.5 is below 1: read as a bubble of air in a material of index 2; specular_ior is 1, the bubble's own index, as renderers that track nested dielectrics expect; one that does not shows no surface there", "line 11: no dielectric in the scene has the index 2 this surface expects around it; with nested dielectrics its relative index differs from Mitsuba's", "line 12: ext_ior 1.7 is not the ambient air or vacuum: specular_ior is the interior's own index, int_ior 1.33, as renderers that track nested dielectrics expect (they divide it by the enclosing material's index); one that does not sees it against air", "line 12: no dielectric in the scene has the index 1.7 this surface expects around it; with nested dielectrics its relative index differs from Mitsuba's", "the scene has no supported sensor, so no camera is authored"]
+            string version = "3.0.0"
+        }
+    }
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Scene"
+{
+    def Scope "Materials"
+    {
+        def Material "Default"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Default/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.5) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "IceAir"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/IceAir/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1, 1, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_ior = 1.31
+                float inputs:specular_roughness = 0
+                float inputs:transmission_weight = 1
+                token outputs:surface
+            }
+        }
+
+        def Material "AirIce"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/AirIce/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1, 1, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_ior = 1
+                float inputs:specular_roughness = 0
+                float inputs:transmission_weight = 1
+                token outputs:surface
+            }
+        }
+
+        def Material "WaterAir"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/WaterAir/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1, 1, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_ior = 1.33
+                float inputs:specular_roughness = 0
+                float inputs:transmission_weight = 1
+                token outputs:surface
+            }
+        }
+
+        def Material "GlassWater"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/GlassWater/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1, 1, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_ior = 1.5
+                float inputs:specular_roughness = 0.31622776
+                float inputs:transmission_weight = 1
+                token outputs:surface
+            }
+        }
+
+        def Material "Orphan"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Orphan/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1, 1, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_ior = 1
+                float inputs:specular_roughness = 0
+                float inputs:transmission_weight = 1
+                token outputs:surface
+            }
+        }
+
+        def Material "InOil"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/InOil/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1, 1, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_ior = 1.33
+                float inputs:specular_roughness = 0
+                float inputs:transmission_weight = 1
+                token outputs:surface
+            }
+        }
+
+        def Material "PaneInWater"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/PaneInWater/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1, 1, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                bool inputs:geometry_thin_walled = 1
+                float inputs:specular_ior = 1.1252813
+                float inputs:specular_roughness = 0
+                float inputs:transmission_weight = 1
+                token outputs:surface
+            }
+        }
+    }
+
+    def Scope "Shapes"
+    {
+        def Cube "IceShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+            rel material:binding = </Scene/Materials/IceAir>
+            double size = 2
+        }
+
+        def Sphere "BubbleShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-0.2, -0.2, -0.2), (0.2, 0.2, 0.2)]
+            rel material:binding = </Scene/Materials/AirIce>
+            double radius = 0.2
+        }
+
+        def Mesh "WaterShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/WaterAir>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "GlassShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/GlassWater>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "OrphanShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Orphan>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "InOilShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/InOil>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "PaneShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/PaneInWater>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+    }
+}
+

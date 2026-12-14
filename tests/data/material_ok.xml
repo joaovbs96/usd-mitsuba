@@ -1,0 +1,14 @@
+<scene version="3.0.0">
+  <sensor type="perspective"/>
+  <bsdf type="roughdiffuse" id="Wood">
+    <rgb name="reflectance" value="0.4, 0.25, 0.1"/>
+    <float name="alpha" value="0.2"/>
+  </bsdf>
+  <bsdf type="roughconductor" id="Brass">
+    <string name="material" value="Cu"/>
+    <string name="distribution" value="beckmann"/>
+    <float name="alpha" value="0.2"/>
+  </bsdf>
+  <shape type="rectangle"><ref id="Wood"/></shape>
+  <shape type="sphere"><ref id="Brass"/></shape>
+</scene>

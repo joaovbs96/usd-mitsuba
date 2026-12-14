@@ -1,0 +1,13 @@
+<scene version="3.0.0">
+  <!-- An image with a red top row and a blue bottom row. Mitsuba 3 renders
+       the rectangle blue at its +y edge (its uv is (x, y) / 2 + 1/2 and v = 0
+       is the image's top row) and the OBJ quad red there (flip_tex_coords). -->
+  <bsdf type="diffuse" id="Marker">
+    <texture type="bitmap" name="reflectance">
+      <string name="filename" value="data/top_red_bottom_blue.png"/>
+      <string name="filter_type" value="nearest"/>
+    </texture>
+  </bsdf>
+  <shape type="rectangle" id="Rectangle"><ref id="Marker"/></shape>
+  <shape type="obj" id="Quad"><string name="filename" value="data/quad.obj"/><ref id="Marker"/></shape>
+</scene>

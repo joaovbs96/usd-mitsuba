@@ -1,0 +1,24 @@
+<scene version="3.0.0">
+  <bsdf type="diffuse" id="Tiled">
+    <texture type="bitmap" name="reflectance">
+      <string name="filename" value="../../data/textures/albedo.png"/>
+      <string name="wrap_mode" value="mirror"/>
+      <string name="filter_type" value="nearest"/>
+      <transform name="to_uv"><scale x="4" y="2"/><translate x="0.25"/></transform>
+    </texture>
+  </bsdf>
+  <bsdf type="roughconductor" id="Scratched">
+    <texture type="bitmap" name="alpha"><string name="filename" value="../../data/textures/rough.png"/>
+      <boolean name="raw" value="true"/><string name="wrap_mode_v" value="clamp"/></texture>
+  </bsdf>
+  <bsdf type="roughconductor" id="Decoded">
+    <texture type="bitmap" name="alpha"><string name="filename" value="../../data/textures/rough.png"/></texture>
+  </bsdf>
+  <bsdf type="diffuse" id="Sky">
+    <texture type="bitmap" name="reflectance"><string name="filename" value="../../data/textures/sky.hdr"/></texture>
+  </bsdf>
+  <shape type="rectangle" id="TiledShape"><ref id="Tiled"/></shape>
+  <shape type="rectangle" id="ScratchedShape"><ref id="Scratched"/></shape>
+  <shape type="rectangle" id="DecodedShape"><ref id="Decoded"/></shape>
+  <shape type="rectangle" id="SkyShape"><ref id="Sky"/></shape>
+</scene>

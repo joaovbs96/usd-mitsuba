@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<scene version="0.5.0" >
+  <integrator type="path" >
+    <integer name="maxDepth" value="8" />
+    <boolean name="strictNormals" value="true" />
+  </integrator>
+  <sensor type="perspective" >
+    <float name="fov" value="30" />
+    <string name="fovAxis" value="y" />
+    <transform name="toWorld" >
+      <lookAt origin="0, 1, 6" target="0, 1, 0" up="0, 1, 0" />
+    </transform>
+    <film type="ldrfilm" >
+      <integer name="width" value="200" />
+      <integer name="height" value="100" />
+    </film>
+  </sensor>
+  <bsdf type="diffuse" id="Grey" >
+    <rgb name="diffuseReflectance" value="0.5, 0.5, 0.5" />
+  </bsdf>
+  <shape type="cube" >
+    <transform name="toWorld" ><translate x="1" y="1" z="0" /></transform>
+    <ref id="Grey" />
+  </shape>
+  <shape type="obj" >
+    <string name="filename" value="meshes/tri.obj" />
+    <boolean name="flipNormals" value="true" />
+    <boolean name="faceNormals" value="true" />
+  </shape>
+</scene>

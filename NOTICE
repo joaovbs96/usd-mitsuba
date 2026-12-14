@@ -1,0 +1,44 @@
+usd-mitsuba
+Copyright 2025-2026 João Vítor Silva
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes, through usd-scene-import-core (licence files under
+external/core/third_party):
+- pugixml (https://pugixml.org/) by Arseny Kapoulkine, version 1.16, MIT
+  licence (pugixml/LICENSE.md);
+- tinyobjloader (https://github.com/tinyobjloader/tinyobjloader) by Syoyo
+  Fujita and contributors, version 2.0.1, MIT licence (tinyobjloader/LICENSE),
+  with the fast_float 8.0.2 it embeds by Daniel Lemire and contributors (MIT
+  licence, in tiny_obj_loader.h);
+- tinyply (https://github.com/ddiakopoulos/tinyply) by Dimitri Diakopoulos,
+  version 3.0, public domain (2-clause BSD licence where that is not
+  recognised);
+- stb_image and stb_image_write (https://github.com/nothings/stb) by Sean
+  Barrett and contributors, public domain or MIT licence (stb/LICENSE);
+- tinyexr (https://github.com/syoyo/tinyexr) by Syoyo Fujita and contributors,
+  version 1.0.13, BSD 3-Clause licence (tinyexr/LICENSE), with the OpenEXR
+  code it includes, Copyright (c) 2002-2004 Industrial Light & Magic, a
+  division of Lucas Digital Ltd. LLC, BSD 3-Clause licence (in tinyexr.h);
+- miniz (https://github.com/richgel999/miniz), shipped with tinyexr, by Rich
+  Geldreich, RAD Game Tools and Valve Software, version 11.0.2, MIT licence
+  (tinyexr/deps/miniz/LICENSE), built when zlib is not found.
+
+usd-scene-import-core includes data and methods derived from the Tungsten renderer
+(zlib licence) and pbrt-v4 (Apache License 2.0); see external/core/NOTICE.
+
+usd-mitsuba is an independent implementation of Mitsuba's scene file format,
+written from Mitsuba's documentation, by reading its source for behaviour and
+default values, and by comparing renders. It contains no
+Mitsuba source code, tables or shaders, so Mitsuba's licence notice
+(BSD 3-Clause, https://github.com/mitsuba-renderer/mitsuba3) is not required;
+Mitsuba is named only to describe the format and its behaviour. The submodule
+usd-scene-import-core is licensed under the Apache License 2.0 and carries its
+own NOTICE and third-party licences (external/core/NOTICE).
+
+The comparison image in the README (docs/images/staircase.png) is a modified
+render of "The Wooden Staircase" by Wig42 (http://www.blendswap.com/blends/view/77668),
+licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), in the
+Mitsuba version from Benedikt Bitterli's Rendering Resources
+(https://benedikt-bitterli.me/resources/). Its error map is made with NVIDIA's
+FLIP (https://github.com/NVlabs/flip). The scene itself is not distributed here.

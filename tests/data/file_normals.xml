@@ -1,0 +1,12 @@
+<scene version="3.0.0">
+  <sensor type="perspective">
+    <float name="fov" value="45"/>
+  </sensor>
+  <shape type="obj" id="Flat">
+    <string name="filename" value="meshes/quad_normals.obj"/>
+    <boolean name="face_normals" value="true"/>
+  </shape>
+  <shape type="obj" id="Kept">
+    <string name="filename" value="meshes/quad_normals.obj"/>
+  </shape>
+</scene>

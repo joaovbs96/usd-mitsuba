@@ -1,0 +1,8 @@
+<scene version="3.0.0">
+  <shape type="shapegroup" id="Pair">
+    <shape type="sphere"><float name="radius" value="0.25"/></shape>
+    <shape type="cube"><transform name="to_world"><translate x="1"/><scale value="0.25"/></transform></shape>
+  </shape>
+  <shape type="instance" id="A"><ref id="Pair"/></shape>
+  <shape type="instance" id="B"><ref id="Pair"/><transform name="to_world"><translate y="2"/></transform></shape>
+</scene>

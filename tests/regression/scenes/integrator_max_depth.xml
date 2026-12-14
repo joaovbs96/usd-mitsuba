@@ -1,0 +1,11 @@
+<scene version="3.0.0">
+  <!-- max_depth of the path integrator is authored unchanged as the prism:paths:maxDepth hint. -->
+  <integrator type="path">
+    <integer name="max_depth" value="5"/>
+  </integrator>
+  <sensor type="perspective">
+    <float name="fov" value="40"/>
+    <film type="hdrfilm"><integer name="width" value="64"/><integer name="height" value="64"/></film>
+  </sensor>
+  <shape type="cube"/>
+</scene>

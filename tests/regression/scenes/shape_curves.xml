@@ -1,0 +1,17 @@
+<scene version="3.0.0">
+  <shape type="bsplinecurve" id="Hair">
+    <string name="filename" value="data/bspline.txt"/>
+    <bsdf type="diffuse"><rgb name="reflectance" value="0.3, 0.2, 0.1"/></bsdf>
+  </shape>
+  <!-- A uniform scale stays on the prim and the widths are divided by it
+       (Mitsuba's radii ignore to_world). -->
+  <shape type="linearcurve" id="Scaled">
+    <string name="filename" value="data/linear.txt"/>
+    <transform name="to_world"><scale value="2"/><translate y="3"/></transform>
+  </shape>
+  <!-- A non-uniform scale is baked into the points. -->
+  <shape type="linearcurve" id="Baked">
+    <string name="filename" value="data/linear.txt"/>
+    <transform name="to_world"><scale x="1" y="3" z="1"/></transform>
+  </shape>
+</scene>

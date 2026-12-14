@@ -1,0 +1,18 @@
+<scene version="3.0.0">
+  <!-- The window is x in [-1, 1] and y in [-1/aspect, 1/aspect], scaled by
+       to_world: 2 * 3 = 6 wide and 2 * 3 / (800 / 400) = 3 high. -->
+  <sensor type="orthographic" id="Top">
+    <float name="near_clip" value="0.5"/>
+    <float name="far_clip" value="20"/>
+    <transform name="to_world">
+      <scale x="3" y="3" z="2"/>
+      <lookat origin="0, 10, 0" target="0, 0, 0" up="0, 0, -1"/>
+    </transform>
+    <film type="hdrfilm"><integer name="width" value="800"/><integer name="height" value="400"/></film>
+  </sensor>
+  <sensor type="orthographic" id="Stretched">
+    <transform name="to_world"><scale x="2" y="1" z="1"/></transform>
+    <film type="hdrfilm"><integer name="width" value="100"/><integer name="height" value="100"/></film>
+  </sensor>
+  <shape type="sphere"/>
+</scene>

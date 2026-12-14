@@ -1,0 +1,21 @@
+<scene version="3.0.0">
+  <!-- Nested dielectrics: Mitsuba names both sides of each surface, OpenPBR
+       takes a material's own index. An ice cube with an air bubble written as
+       a relative index below 1 (glass-of-water's AirIce), glass in water
+       written with ext_ior, and two surfaces whose surroundings are missing. -->
+  <bsdf type="dielectric" id="IceAir"><float name="int_ior" value="1.31"/><float name="ext_ior" value="1"/></bsdf>
+  <bsdf type="dielectric" id="AirIce"><float name="int_ior" value="0.763"/><float name="ext_ior" value="1"/></bsdf>
+  <bsdf type="dielectric" id="WaterAir"><float name="int_ior" value="1.33"/><float name="ext_ior" value="1"/></bsdf>
+  <bsdf type="roughdielectric" id="GlassWater"><string name="distribution" value="ggx"/>
+    <float name="int_ior" value="1.5"/><string name="ext_ior" value="water"/></bsdf>
+  <bsdf type="dielectric" id="Orphan"><float name="int_ior" value="0.5"/><float name="ext_ior" value="1"/></bsdf>
+  <bsdf type="dielectric" id="InOil"><float name="int_ior" value="1.33"/><float name="ext_ior" value="1.7"/></bsdf>
+  <bsdf type="thindielectric" id="PaneInWater"><float name="int_ior" value="1.5"/><string name="ext_ior" value="water"/></bsdf>
+  <shape type="cube" id="IceShape"><ref id="IceAir"/></shape>
+  <shape type="sphere" id="BubbleShape"><float name="radius" value="0.2"/><ref id="AirIce"/></shape>
+  <shape type="rectangle" id="WaterShape"><ref id="WaterAir"/></shape>
+  <shape type="rectangle" id="GlassShape"><ref id="GlassWater"/></shape>
+  <shape type="rectangle" id="OrphanShape"><ref id="Orphan"/></shape>
+  <shape type="rectangle" id="InOilShape"><ref id="InOil"/></shape>
+  <shape type="rectangle" id="PaneShape"><ref id="PaneInWater"/></shape>
+</scene>

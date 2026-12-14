@@ -1,0 +1,127 @@
+<scene version="3.0.0">
+  <integrator type="path"/>
+  <sensor type="perspective">
+    <float name="fov" value="45"/>
+    <transform name="to_world">
+      <lookat origin="0, 2, 12" target="0, 0, 0" up="0, 1, 0"/>
+    </transform>
+  </sensor>
+
+  <texture type="bitmap" id="Albedo">
+    <string name="filename" value="textures/albedo.png"/>
+  </texture>
+
+  <bsdf type="diffuse" id="Matte">
+    <rgb name="reflectance" value="0.2, 0.3, 0.4"/>
+  </bsdf>
+  <bsdf type="twosided" id="Painted">
+    <bsdf type="diffuse">
+      <ref name="reflectance" id="Albedo"/>
+    </bsdf>
+  </bsdf>
+  <bsdf type="diffuse" id="Floor">
+    <texture name="reflectance" type="checkerboard">
+      <rgb name="color0" value="0.7, 0.7, 0.7"/>
+      <rgb name="color1" value="0.2, 0.2, 0.2"/>
+      <transform name="to_uv"><scale x="8" y="8"/></transform>
+    </texture>
+  </bsdf>
+  <bsdf type="roughplastic" id="Plastic">
+    <rgb name="diffuse_reflectance" value="0.8, 0.1, 0.1"/>
+    <float name="alpha" value="0.09"/>
+    <string name="int_ior" value="polypropylene"/>
+    <string name="distribution" value="ggx"/>
+  </bsdf>
+  <bsdf type="dielectric" id="Glass">
+    <string name="int_ior" value="water"/>
+    <string name="ext_ior" value="air"/>
+  </bsdf>
+  <bsdf type="roughdielectric" id="Frosted">
+    <string name="distribution" value="ggx"/>
+    <texture name="alpha" type="bitmap">
+      <string name="filename" value="textures/rough.png"/>
+      <boolean name="raw" value="true"/>
+    </texture>
+  </bsdf>
+  <bsdf type="thindielectric" id="Pane"/>
+  <bsdf type="roughconductor" id="Gold">
+    <string name="material" value="Au"/>
+    <float name="alpha" value="0.1"/>
+    <string name="distribution" value="beckmann"/>
+  </bsdf>
+  <bsdf type="conductor" id="Mirror"/>
+  <bsdf type="principled" id="Disney">
+    <rgb name="base_color" value="0.8, 0.5, 0.2"/>
+    <float name="metallic" value="0.4"/>
+    <float name="roughness" value="0.3"/>
+    <float name="clearcoat" value="0.5"/>
+    <float name="clearcoat_gloss" value="0.8"/>
+    <float name="flatness" value="0.2"/>
+  </bsdf>
+  <bsdf type="twosided" id="Leaf">
+    <bsdf type="mask">
+      <texture name="opacity" type="bitmap">
+        <string name="filename" value="textures/mask.png"/>
+        <boolean name="raw" value="true"/>
+      </texture>
+      <bsdf type="diffuse">
+        <rgb name="reflectance" value="0.1, 0.5, 0.1"/>
+      </bsdf>
+    </bsdf>
+  </bsdf>
+  <bsdf type="blendbsdf" id="Mixed">
+    <float name="weight" value="0.3"/>
+    <ref id="Matte"/>
+    <ref id="Gold"/>
+  </bsdf>
+  <bsdf type="bumpmap" id="Bumpy">
+    <texture type="bitmap">
+      <string name="filename" value="textures/height.png"/>
+      <boolean name="raw" value="true"/>
+    </texture>
+    <float name="scale" value="0.5"/>
+    <bsdf type="diffuse"/>
+  </bsdf>
+  <bsdf type="normalmap" id="Mapped">
+    <texture name="normalmap" type="bitmap">
+      <string name="filename" value="textures/normal.png"/>
+      <boolean name="raw" value="true"/>
+    </texture>
+    <bsdf type="diffuse"/>
+  </bsdf>
+  <bsdf type="coating" id="Coated">
+    <float name="int_ior" value="1.7"/>
+    <float name="thickness" value="5"/>
+    <rgb name="sigma_a" value="0.1, 0.2, 0.5"/>
+    <ref id="Gold"/>
+  </bsdf>
+  <bsdf type="null" id="Ghost"/>
+  <bsdf type="hk" id="Shiny"/>
+
+  <shape type="rectangle" id="MatteShape"><ref id="Matte"/></shape>
+  <shape type="rectangle" id="PaintedShape"><ref id="Painted"/></shape>
+  <shape type="rectangle" id="FloorShape"><ref id="Floor"/></shape>
+  <shape type="rectangle" id="PlasticShape"><ref id="Plastic"/></shape>
+  <shape type="cube" id="GlassShape"><ref id="Glass"/></shape>
+  <shape type="cube" id="FrostedShape"><ref id="Frosted"/></shape>
+  <shape type="rectangle" id="PaneShape"><ref id="Pane"/></shape>
+  <shape type="sphere" id="GoldShape"><ref id="Gold"/></shape>
+  <shape type="sphere" id="MirrorShape"><ref id="Mirror"/></shape>
+  <shape type="rectangle" id="DisneyShape"><ref id="Disney"/></shape>
+  <shape type="rectangle" id="LeafShape"><ref id="Leaf"/></shape>
+  <shape type="rectangle" id="MixedShape"><ref id="Mixed"/></shape>
+  <shape type="rectangle" id="BumpyShape"><ref id="Bumpy"/></shape>
+  <shape type="rectangle" id="MappedShape"><ref id="Mapped"/></shape>
+  <shape type="sphere" id="CoatedShape"><ref id="Coated"/></shape>
+  <shape type="cube" id="GhostShape"><ref id="Ghost"/></shape>
+  <shape type="cube" id="ShinyShape"><ref id="Shiny"/></shape>
+  <shape type="rectangle" id="SharedShape"><ref id="Matte"/></shape>
+  <shape type="rectangle" id="InlineShape">
+    <bsdf type="diffuse"><rgb name="reflectance" value="0.9, 0.9, 0.9"/></bsdf>
+  </shape>
+  <shape type="rectangle" id="PlainShape"/>
+  <shape type="rectangle" id="LampShape">
+    <ref id="Plastic"/>
+    <emitter type="area"><rgb name="radiance" value="5, 5, 5"/></emitter>
+  </shape>
+</scene>

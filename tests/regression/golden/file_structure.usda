@@ -1,0 +1,168 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary mitsuba = {
+            string[] dropped = ["line 12: a $name reference has no <default> value and is left as written", "line 12: a <integer> property has a malformed integer and is dropped (its <integrator> is not imported)", "line 14: a $name reference has no <default> value and is left as written", "line 14: a <integer> property has a malformed integer and is dropped (its <sampler> is not imported)", "line 15: a $name reference has no <default> value and is left as written", "line 15: a <float> property has a malformed number and is dropped (its <rfilter> is not imported)", "line 12: 1 <integrator> element is not imported (only max_depth is carried over, as a renderer hint; the integrator type and its other settings are not imported)", "line 14: 1 <sampler> element is not imported (render settings are not read)", "line 15: 1 <rfilter> element is not imported (render settings are not read)"]
+            string version = "3.0.0"
+        }
+    }
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    renderSettingsPrimPath = "/Scene/Render/Settings"
+    upAxis = "Y"
+)
+
+def Xform "Scene"
+{
+    def Scope "Materials"
+    {
+        def Material "Default"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Default/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.5) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Included"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Included/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.25, 0.5, 0.75) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "diffuse_0"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/diffuse_0/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.5) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "diffuse_1"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/diffuse_1/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.5) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+    }
+
+    def Scope "Shapes"
+    {
+        def Sphere "UsesInclude" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-3, -3, -3), (3, 3, 3)]
+            rel material:binding = </Scene/Materials/Included>
+            double radius = 3
+        }
+
+        def Cube "Inline" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+            rel material:binding = </Scene/Materials/diffuse_0>
+            double size = 2
+        }
+
+        def Cube "NoBsdf" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+            rel material:binding = </Scene/Materials/Default>
+            double size = 2
+        }
+
+        def Cube "Capitalised" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+            rel material:binding = </Scene/Materials/diffuse_1>
+            double size = 2
+        }
+    }
+
+    def Scope "Cameras"
+    {
+        def Camera "perspective_0"
+        {
+            float2 clippingRange = (0.01, 10000)
+            float focalLength = 52.003143
+            float horizontalAperture = 36
+            token projection = "perspective"
+            float verticalAperture = 27
+            matrix4d xformOp:transform = ( (-1, 0, 0, 0), (0, 1, 0, 0), (0, 0, -1, 0), (0, 0, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+
+    def Scope "Render"
+    {
+        def Scope "Products"
+        {
+            def RenderProduct "perspective_0"
+            {
+                rel camera = </Scene/Cameras/perspective_0>
+                rel orderedVars = </Scene/Render/Vars/color>
+                token productName = "perspective_0.exr"
+                uniform int2 resolution = (768, 576)
+            }
+        }
+
+        def RenderSettings "Settings"
+        {
+            rel camera = </Scene/Cameras/perspective_0>
+            uniform float pixelAspectRatio = 1
+            rel products = </Scene/Render/Products/perspective_0>
+            uniform int2 resolution = (768, 576)
+        }
+
+        def Scope "Vars"
+        {
+            def RenderVar "color"
+            {
+                uniform token dataType = "color3f"
+                uniform string sourceName = "color"
+            }
+        }
+    }
+}
+

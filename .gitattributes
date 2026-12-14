@@ -1,0 +1,7 @@
+* text=auto
+
+# Test fixtures and golden files are kept byte for byte: error tests check
+# line numbers and the golden files are compared as text.
+tests/data/** -text
+tests/regression/scenes/** -text
+tests/regression/golden/** -text

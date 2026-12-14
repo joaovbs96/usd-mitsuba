@@ -1,0 +1,34 @@
+<scene version="3.0.0">
+  <!-- sigma_t 2 4 8 per scene unit after scale 2, albedo 0.5 0.25 1, hg g 0.3. -->
+  <medium type="homogeneous" id="Juice">
+    <rgb name="sigma_t" value="1, 2, 4"/>
+    <float name="scale" value="2"/>
+    <rgb name="albedo" value="0.5, 0.25, 1"/>
+    <phase type="hg"><float name="g" value="0.3"/></phase>
+  </medium>
+  <medium type="homogeneous" id="Ink">
+    <rgb name="sigma_t" value="0.5"/>
+    <float name="albedo" value="0"/>
+  </medium>
+  <medium type="heterogeneous" id="Smoke"/>
+  <bsdf type="dielectric" id="Glass"><float name="int_ior" value="1.33"/></bsdf>
+  <shape type="sphere" id="Drop">
+    <ref id="Glass"/>
+    <ref name="interior" id="Juice"/>
+  </shape>
+  <shape type="cube" id="Bottle">
+    <bsdf type="roughdielectric"><float name="alpha" value="0.1"/></bsdf>
+    <ref name="interior" id="Ink"/>
+  </shape>
+  <!-- Not imported: a medium in a non-dielectric, an exterior medium, a
+       heterogeneous medium. -->
+  <shape type="rectangle" id="Wall">
+    <bsdf type="diffuse"/>
+    <ref name="interior" id="Ink"/>
+  </shape>
+  <shape type="sphere" id="Fog">
+    <ref id="Glass"/>
+    <ref name="exterior" id="Ink"/>
+    <ref name="interior" id="Smoke"/>
+  </shape>
+</scene>

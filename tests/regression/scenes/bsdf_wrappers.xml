@@ -1,0 +1,33 @@
+<scene version="3.0.0">
+  <bsdf type="diffuse" id="Base"><rgb name="reflectance" value="0.5, 0.5, 0.2"/></bsdf>
+  <bsdf type="twosided" id="TwoSided"><ref id="Base"/></bsdf>
+  <bsdf type="mask" id="Cutout"><float name="opacity" value="0.25"/><ref id="Base"/></bsdf>
+  <bsdf type="blendbsdf" id="Blend">
+    <float name="weight" value="0.3"/>
+    <ref id="Base"/>
+    <bsdf type="conductor"/>
+  </bsdf>
+  <bsdf type="bumpmap" id="Bumpy">
+    <texture type="bitmap"><string name="filename" value="../../data/textures/height.png"/>
+      <boolean name="raw" value="true"/></texture>
+    <float name="scale" value="0.5"/>
+    <ref id="Base"/>
+  </bsdf>
+  <bsdf type="normalmap" id="Mapped">
+    <texture type="bitmap" name="normalmap"><string name="filename" value="../../data/textures/normal.png"/>
+      <boolean name="raw" value="true"/></texture>
+    <ref id="Base"/>
+  </bsdf>
+  <bsdf type="roughcoating" id="Lacquer">
+    <float name="alpha" value="0.05"/>
+    <rgb name="sigma_a" value="0.1, 0.2, 0.3"/>
+    <float name="thickness" value="0.5"/>
+    <ref id="Base"/>
+  </bsdf>
+  <shape type="rectangle" id="TwoSidedShape"><ref id="TwoSided"/></shape>
+  <shape type="rectangle" id="CutoutShape"><ref id="Cutout"/></shape>
+  <shape type="rectangle" id="BlendShape"><ref id="Blend"/></shape>
+  <shape type="rectangle" id="BumpyShape"><ref id="Bumpy"/></shape>
+  <shape type="rectangle" id="MappedShape"><ref id="Mapped"/></shape>
+  <shape type="rectangle" id="LacquerShape"><ref id="Lacquer"/></shape>
+</scene>

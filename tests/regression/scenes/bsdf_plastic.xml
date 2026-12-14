@@ -1,0 +1,20 @@
+<scene version="3.0.0">
+  <!-- Plastics matched to Mitsuba's diffuse albedo: a rough interface has its
+       own transmittance and internal reflectance (GGX and the default
+       Beckmann), the smooth one the Fresnel terms. -->
+  <bsdf type="roughplastic" id="Ggx"><string name="distribution" value="ggx"/>
+    <float name="alpha" value="0.2"/><float name="int_ior" value="1.49"/><float name="ext_ior" value="1"/>
+    <rgb name="diffuse_reflectance" value="0.5"/></bsdf>
+  <bsdf type="roughplastic" id="GgxNonlinear"><string name="distribution" value="ggx"/>
+    <float name="alpha" value="0.2"/><float name="int_ior" value="1.49"/><float name="ext_ior" value="1"/>
+    <rgb name="diffuse_reflectance" value="0.5"/><boolean name="nonlinear" value="true"/></bsdf>
+  <bsdf type="roughplastic" id="Beckmann">
+    <float name="alpha" value="0.2"/><float name="int_ior" value="1.49"/><float name="ext_ior" value="1"/>
+    <rgb name="diffuse_reflectance" value="0.5"/></bsdf>
+  <bsdf type="plastic" id="Smooth"><float name="int_ior" value="1.49"/><float name="ext_ior" value="1"/>
+    <rgb name="diffuse_reflectance" value="0.5"/></bsdf>
+  <shape type="rectangle" id="GgxShape"><ref id="Ggx"/></shape>
+  <shape type="rectangle" id="GgxNonlinearShape"><ref id="GgxNonlinear"/></shape>
+  <shape type="rectangle" id="BeckmannShape"><ref id="Beckmann"/></shape>
+  <shape type="rectangle" id="SmoothShape"><ref id="Smooth"/></shape>
+</scene>

@@ -1,0 +1,30 @@
+<scene version="3.0.0">
+  <bsdf type="principled" id="Disney">
+    <rgb name="base_color" value="0.8, 0.3, 0.2"/>
+    <float name="metallic" value="0.3"/>
+    <float name="roughness" value="0.4"/>
+    <float name="anisotropic" value="0.5"/>
+    <float name="spec_tint" value="0.5"/>
+    <float name="sheen" value="0.4"/>
+    <float name="sheen_tint" value="0.2"/>
+    <float name="clearcoat" value="0.6"/>
+    <float name="clearcoat_gloss" value="0.5"/>
+    <float name="spec_trans" value="0.2"/>
+  </bsdf>
+  <!-- principledthin: a thin sheet; diff_trans 1.5 sends 3/4 of the diffuse
+       energy through it. -->
+  <bsdf type="principledthin" id="Leaf">
+    <rgb name="base_color" value="0.2, 0.6, 0.1"/>
+    <float name="roughness" value="0.6"/>
+    <float name="diff_trans" value="1.5"/>
+    <float name="spec_trans" value="0.1"/>
+    <float name="eta" value="1.4"/>
+  </bsdf>
+  <bsdf type="principledthin" id="Curtain">
+    <rgb name="base_color" value="0.9"/>
+    <float name="metallic" value="0.5"/>
+  </bsdf>
+  <shape type="rectangle" id="DisneyShape"><ref id="Disney"/></shape>
+  <shape type="rectangle" id="LeafShape"><ref id="Leaf"/></shape>
+  <shape type="rectangle" id="CurtainShape"><ref id="Curtain"/></shape>
+</scene>

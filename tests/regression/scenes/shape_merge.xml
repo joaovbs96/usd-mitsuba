@@ -1,0 +1,10 @@
+<scene version="3.0.0">
+  <bsdf type="diffuse" id="Red"><rgb name="reflectance" value="0.8, 0.1, 0.1"/></bsdf>
+  <!-- merge only speeds Mitsuba up: its children are imported as they are. -->
+  <shape type="merge" id="Merged">
+    <shape type="rectangle" id="Left"><ref id="Red"/><transform name="to_world"><translate x="-1.5"/></transform></shape>
+    <shape type="rectangle" id="Right"><ref id="Red"/><transform name="to_world"><translate x="1.5"/></transform></shape>
+    <shape type="obj"><string name="filename" value="data/quad.obj"/>
+      <bsdf type="diffuse"><rgb name="reflectance" value="0.1, 0.1, 0.8"/></bsdf></shape>
+  </shape>
+</scene>

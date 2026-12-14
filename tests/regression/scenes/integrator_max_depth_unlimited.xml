@@ -1,0 +1,11 @@
+<scene version="3.0.0">
+  <!-- The default max_depth (-1, unlimited) and an explicit -1 author no hint. -->
+  <integrator type="volpath">
+    <integer name="max_depth" value="-1"/>
+  </integrator>
+  <sensor type="perspective">
+    <float name="fov" value="40"/>
+    <film type="hdrfilm"><integer name="width" value="64"/><integer name="height" value="64"/></film>
+  </sensor>
+  <shape type="cube"/>
+</scene>

@@ -1,0 +1,183 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary mitsuba = {
+            string[] dropped = ["line 21: a blackbody spectrum is reduced to its colour at luminance 1 times its scale, which is an approximation", "the scene has several dome lights (Mitsuba sums them); a host that uses one dome renders only one", "the scene has no supported sensor, so no camera is authored"]
+            string version = "3.0.0"
+        }
+    }
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Scene"
+{
+    def Scope "Materials"
+    {
+        def Material "Default"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Default/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.5) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "diffuse_0"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/diffuse_0/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.2, 0.2, 0.2) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Panel_Emission"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Panel_Emission/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.5) (
+                    colorSpace = "lin_rec709"
+                )
+                color3f inputs:emission_color = (1.0146515, 1.0146515, 0.81172127) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:emission_luminance = 4.9278
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Glow_Emission"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Glow_Emission/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.2, 0.2, 0.2) (
+                    colorSpace = "lin_rec709"
+                )
+                color3f inputs:emission_color = (1.7547725, 0.84921634, 0.27113327) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:emission_luminance = 1
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+    }
+
+    def Scope "Shapes"
+    {
+        def Mesh "Panel" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Panel_Emission>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 6.123233995736766e-17, 1, 0), (0, -1, 6.123233995736766e-17, 0), (0, 1.2246467991473532e-16, 2, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Sphere "Glow" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+            rel material:binding = </Scene/Materials/Glow_Emission>
+            double radius = 1
+        }
+    }
+
+    def Scope "Lights"
+    {
+        def SphereLight "Bulb"
+        {
+            color3f inputs:color = (1, 0.8, 0.6)
+            float inputs:exposure = 0
+            float inputs:intensity = 31830.988
+            bool inputs:normalize = 0
+            float inputs:radius = 0.01
+            bool treatAsPoint = 1
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 3, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def SphereLight "Spot" (
+            apiSchemas = ["ShapingAPI"]
+        )
+        {
+            color3f inputs:color = (1, 1, 1)
+            float inputs:exposure = 0
+            float inputs:intensity = 159154.94
+            bool inputs:normalize = 0
+            float inputs:radius = 0.01
+            float inputs:shaping:cone:angle = 30
+            float inputs:shaping:cone:softness = 0.33333334
+            bool treatAsPoint = 1
+            matrix4d xformOp:transform = ( (0, 0.7071067811865476, -0.7071067811865476, 0), (-1, -0, -0, 0), (-0, 0.7071067811865476, 0.7071067811865476, 0), (0, 4, 4, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def DistantLight "Sun"
+        {
+            float inputs:angle = 0.5
+            color3f inputs:color = (1, 1, 1)
+            float inputs:exposure = 0
+            float inputs:intensity = 3
+            bool inputs:normalize = 1
+            matrix4d xformOp:transform = ( (-1, 0, -0, 0), (-0, -0.7071067811865476, 0.7071067811865476, 0), (-0, 0.7071067811865476, 0.7071067811865476, 0), (0, 0, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def DomeLight "Ambient"
+        {
+            color3f inputs:color = (0.33333334, 0.6666667, 1)
+            float inputs:exposure = 0
+            float inputs:intensity = 0.3
+            bool inputs:normalize = 0
+        }
+
+        def DomeLight "Environment"
+        {
+            color3f inputs:color = (1, 1, 1)
+            float inputs:exposure = 0
+            float inputs:intensity = 2
+            bool inputs:normalize = 0
+            asset inputs:texture:file = @${TESTS}/data/textures/sky.hdr@
+            token inputs:texture:format = "latlong"
+            matrix4d xformOp:transform = ( (6.123233995736766e-17, 0, -1, 0), (-0, 1, 0, 0), (1, 0, 6.123233995736766e-17, 0), (0, 0, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+}
+

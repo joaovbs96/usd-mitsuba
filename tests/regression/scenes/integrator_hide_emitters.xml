@@ -1,0 +1,19 @@
+<scene version="3.0.0">
+  <!-- hide_emitters on the path integrator an aov integrator nests: the dome is
+       hidden from the camera through the render settings. -->
+  <integrator type="aov">
+    <string name="aovs" value="nn:sh_normal"/>
+    <integrator type="path">
+      <integer name="max_depth" value="8"/>
+      <boolean name="hide_emitters" value="true"/>
+    </integrator>
+  </integrator>
+  <sensor type="perspective">
+    <float name="fov" value="40"/>
+    <film type="hdrfilm"><integer name="width" value="64"/><integer name="height" value="64"/></film>
+  </sensor>
+  <emitter type="constant">
+    <rgb name="radiance" value="1, 1, 1"/>
+  </emitter>
+  <shape type="cube"/>
+</scene>

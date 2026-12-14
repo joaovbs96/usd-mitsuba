@@ -1,0 +1,23 @@
+<scene version="3.0.0">
+  <emitter type="point" id="Bulb"><point name="position" x="0" y="3" z="0"/><rgb name="intensity" value="10, 8, 6"/></emitter>
+  <emitter type="spot" id="Spot">
+    <float name="cutoff_angle" value="30"/><float name="beam_width" value="20"/>
+    <transform name="to_world"><lookat origin="0, 4, 4" target="0, 0, 0"/></transform>
+    <rgb name="intensity" value="50"/>
+  </emitter>
+  <emitter type="directional" id="Sun"><vector name="direction" x="0" y="-1" z="-1"/><rgb name="irradiance" value="3"/></emitter>
+  <emitter type="constant" id="Ambient"><rgb name="radiance" value="0.1, 0.2, 0.3"/></emitter>
+  <emitter type="envmap" id="Environment">
+    <string name="filename" value="../../data/textures/sky.hdr"/>
+    <float name="scale" value="2"/>
+    <transform name="to_world"><rotate y="1" angle="90"/></transform>
+  </emitter>
+  <shape type="rectangle" id="Panel">
+    <emitter type="area"><rgb name="radiance" value="5, 5, 4"/></emitter>
+    <transform name="to_world"><translate y="2"/><rotate x="1" angle="90"/></transform>
+  </shape>
+  <shape type="sphere" id="Glow">
+    <bsdf type="diffuse"><rgb name="reflectance" value="0.2"/></bsdf>
+    <emitter type="area"><blackbody name="radiance" temperature="3000"/></emitter>
+  </shape>
+</scene>

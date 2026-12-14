@@ -1,0 +1,26 @@
+{
+  "Plugins": [
+    {
+      "Info": {
+        "Types": {
+          "UsdMitsubaFileFormat": {
+            "bases": ["SdfFileFormat"],
+            "displayName": "Mitsuba 3 scene (import only)",
+            "extensions": ["xml"],
+            "formatId": "mitsuba",
+            "primary": true,
+            "supportsReading": true,
+            "supportsWriting": false,
+            "supportsEditing": false,
+            "target": "usd"
+          }
+        }
+      },
+      "LibraryPath": "@PLUG_INFO_LIBRARY_PATH@",
+      "Name": "usdMitsuba",
+      "ResourcePath": ".",
+      "Root": "@PLUG_INFO_ROOT@",
+      "Type": "library"
+    }
+  ]
+}

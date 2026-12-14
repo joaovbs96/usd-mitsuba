@@ -1,0 +1,15 @@
+<scene version="3.0.0">
+  <!-- A sphere whose material reads texture coordinates is a mesh with
+       Mitsuba's sphere uv; one without stays a sphere. -->
+  <shape type="sphere" id="Textured">
+    <point name="center" x="1" y="2" z="3"/><float name="radius" value="0.5"/>
+    <transform name="to_world"><translate x="-1"/></transform>
+    <bsdf type="diffuse">
+      <texture type="bitmap" name="reflectance"><string name="filename" value="../../data/textures/albedo.png"/></texture>
+    </bsdf>
+  </shape>
+  <shape type="sphere" id="Plain">
+    <float name="radius" value="0.5"/>
+    <bsdf type="diffuse"><rgb name="reflectance" value="0.5"/></bsdf>
+  </shape>
+</scene>

@@ -1,0 +1,328 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary mitsuba = {
+            string[] dropped = ["line 10: the Beckmann distribution is rendered with OpenPBR's GGX; its alpha is mapped to the GGX alpha that fits the cosine-weighted lobe best (alpha / 1.1), and the tail is longer", "line 14: the Beckmann distribution is rendered with OpenPBR's GGX; its alpha is mapped to the GGX alpha that fits the cosine-weighted lobe best (alpha / 1.1), and the tail is longer", "the scene has no supported sensor, so no camera is authored"]
+            string version = "3.0.0"
+        }
+    }
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Scene"
+{
+    def Scope "Materials"
+    {
+        def Material "Default"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Default/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.5) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Tiled"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Tiled/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color.connect = </Scene/Materials/Tiled/base_color_image.outputs:out>
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+
+            def Shader "base_color_image"
+            {
+                uniform token info:id = "ND_image_color3"
+                asset inputs:file = @${TESTS}/data/textures/albedo.png@ (
+                    colorSpace = "srgb_texture"
+                )
+                string inputs:filtertype = "closest"
+                float2 inputs:texcoord.connect = </Scene/Materials/Tiled/base_color_uv_offset.outputs:out>
+                string inputs:uaddressmode = "mirror"
+                string inputs:vaddressmode = "mirror"
+                color3f outputs:out
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "ND_geompropvalue_vector2"
+                string inputs:geomprop = "st"
+                float2 outputs:out
+            }
+
+            def Shader "base_color_uv_scale"
+            {
+                uniform token info:id = "ND_multiply_vector2"
+                float2 inputs:in1.connect = </Scene/Materials/Tiled/TexCoord.outputs:out>
+                float2 inputs:in2 = (4, 2)
+                float2 outputs:out
+            }
+
+            def Shader "base_color_uv_offset"
+            {
+                uniform token info:id = "ND_add_vector2"
+                float2 inputs:in1.connect = </Scene/Materials/Tiled/base_color_uv_scale.outputs:out>
+                float2 inputs:in2 = (0.25, -1)
+                float2 outputs:out
+            }
+        }
+
+        def Material "Scratched"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Scratched/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1, 1, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:base_metalness = 1
+                float inputs:specular_roughness.connect = </Scene/Materials/Scratched/specular_roughness_power.outputs:out>
+                token outputs:surface
+            }
+
+            def Shader "specular_roughness_power_a_multiply_a_image"
+            {
+                uniform token info:id = "ND_image_color3"
+                asset inputs:file = @${TESTS}/data/textures/rough.png@ (
+                    colorSpace = "raw"
+                )
+                float2 inputs:texcoord.connect = </Scene/Materials/Scratched/TexCoord.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "clamp"
+                color3f outputs:out
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "ND_geompropvalue_vector2"
+                string inputs:geomprop = "st"
+                float2 outputs:out
+            }
+
+            def Shader "specular_roughness_power_a_multiply_a_image_luminance_rgb"
+            {
+                uniform token info:id = "ND_luminance_color3"
+                color3f inputs:in.connect = </Scene/Materials/Scratched/specular_roughness_power_a_multiply_a_image.outputs:out>
+                color3f inputs:lumacoeffs = (0.2126, 0.7152, 0.0722)
+                color3f outputs:out
+            }
+
+            def Shader "specular_roughness_power_a_multiply_a_image_luminance"
+            {
+                uniform token info:id = "ND_extract_color3"
+                color3f inputs:in.connect = </Scene/Materials/Scratched/specular_roughness_power_a_multiply_a_image_luminance_rgb.outputs:out>
+                int inputs:index = 0
+                float outputs:out
+            }
+
+            def Shader "specular_roughness_power_a_multiply"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Scene/Materials/Scratched/specular_roughness_power_a_multiply_a_image_luminance.outputs:out>
+                float inputs:in2 = 0.90909094
+                float outputs:out
+            }
+
+            def Shader "specular_roughness_power"
+            {
+                uniform token info:id = "ND_power_float"
+                float inputs:in1.connect = </Scene/Materials/Scratched/specular_roughness_power_a_multiply.outputs:out>
+                float inputs:in2 = 0.5
+                float outputs:out
+            }
+        }
+
+        def Material "Decoded"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Decoded/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1, 1, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:base_metalness = 1
+                float inputs:specular_roughness.connect = </Scene/Materials/Decoded/specular_roughness_power.outputs:out>
+                token outputs:surface
+            }
+
+            def Shader "specular_roughness_power_a_multiply_a_image"
+            {
+                uniform token info:id = "ND_image_color3"
+                asset inputs:file = @${TESTS}/data/textures/rough.png@ (
+                    colorSpace = "srgb_texture"
+                )
+                float2 inputs:texcoord.connect = </Scene/Materials/Decoded/TexCoord.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "periodic"
+                color3f outputs:out
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "ND_geompropvalue_vector2"
+                string inputs:geomprop = "st"
+                float2 outputs:out
+            }
+
+            def Shader "specular_roughness_power_a_multiply_a_image_luminance_rgb"
+            {
+                uniform token info:id = "ND_luminance_color3"
+                color3f inputs:in.connect = </Scene/Materials/Decoded/specular_roughness_power_a_multiply_a_image.outputs:out>
+                color3f inputs:lumacoeffs = (0.2126, 0.7152, 0.0722)
+                color3f outputs:out
+            }
+
+            def Shader "specular_roughness_power_a_multiply_a_image_luminance"
+            {
+                uniform token info:id = "ND_extract_color3"
+                color3f inputs:in.connect = </Scene/Materials/Decoded/specular_roughness_power_a_multiply_a_image_luminance_rgb.outputs:out>
+                int inputs:index = 0
+                float outputs:out
+            }
+
+            def Shader "specular_roughness_power_a_multiply"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Scene/Materials/Decoded/specular_roughness_power_a_multiply_a_image_luminance.outputs:out>
+                float inputs:in2 = 0.90909094
+                float outputs:out
+            }
+
+            def Shader "specular_roughness_power"
+            {
+                uniform token info:id = "ND_power_float"
+                float inputs:in1.connect = </Scene/Materials/Decoded/specular_roughness_power_a_multiply.outputs:out>
+                float inputs:in2 = 0.5
+                float outputs:out
+            }
+        }
+
+        def Material "Sky"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Sky/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color.connect = </Scene/Materials/Sky/base_color_image.outputs:out>
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+
+            def Shader "base_color_image"
+            {
+                uniform token info:id = "ND_image_color3"
+                asset inputs:file = @${TESTS}/data/textures/sky.hdr@ (
+                    colorSpace = "lin_rec709"
+                )
+                float2 inputs:texcoord.connect = </Scene/Materials/Sky/TexCoord.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "periodic"
+                color3f outputs:out
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "ND_geompropvalue_vector2"
+                string inputs:geomprop = "st"
+                float2 outputs:out
+            }
+        }
+    }
+
+    def Scope "Shapes"
+    {
+        def Mesh "TiledShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Tiled>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "ScratchedShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Scratched>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "DecodedShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Decoded>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "SkyShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Sky>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+    }
+}
+

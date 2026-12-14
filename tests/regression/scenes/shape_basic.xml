@@ -1,0 +1,10 @@
+<scene version="3.0.0">
+  <shape type="cube" id="Box"><transform name="to_world"><scale x="2" y="0.5" z="1"/></transform></shape>
+  <shape type="sphere" id="Ball"><point name="center" x="0" y="2" z="0"/><float name="radius" value="0.5"/></shape>
+  <shape type="rectangle" id="Floor"><boolean name="flip_normals" value="true"/>
+    <transform name="to_world"><rotate x="1" angle="-90"/><scale value="10"/></transform></shape>
+  <shape type="disk" id="Disk"><transform name="to_world"><translate x="3"/></transform></shape>
+  <shape type="cylinder" id="Tube">
+    <point name="p0" x="0" y="0" z="0"/><point name="p1" x="0" y="2" z="0"/><float name="radius" value="0.25"/>
+  </shape>
+</scene>

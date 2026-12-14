@@ -1,0 +1,9 @@
+# Build trees, logs, downloaded test scenes and user presets.
+/build*/
+/local/
+/out/
+CMakeUserPresets.json
+__pycache__/
+*.pyc
+.vs/
+.vscode/

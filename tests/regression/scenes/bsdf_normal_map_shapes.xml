@@ -1,0 +1,67 @@
+<scene version="3.0.0">
+  <sensor type="perspective"/>
+  <bsdf type="diffuse" id="Base"><rgb name="reflectance" value="0.5, 0.5, 0.2"/></bsdf>
+  <bsdf type="normalmap" id="Mapped">
+    <texture type="bitmap" name="normalmap"><string name="filename" value="../../data/textures/normal.png"/>
+      <boolean name="raw" value="true"/></texture>
+    <ref id="Base"/>
+  </bsdf>
+  <bsdf type="bumpmap" id="Bumpy">
+    <texture type="bitmap"><string name="filename" value="../../data/textures/height.png"/>
+      <boolean name="raw" value="true"/></texture>
+    <float name="scale" value="0.5"/>
+    <ref id="Base"/>
+  </bsdf>
+  <bsdf type="blendbsdf" id="Blend">
+    <float name="weight" value="0.3"/>
+    <bsdf type="bumpmap">
+      <texture type="bitmap"><string name="filename" value="../../data/textures/height.png"/>
+        <boolean name="raw" value="true"/></texture>
+      <float name="scale" value="0.5"/>
+      <ref id="Base"/>
+    </bsdf>
+    <bsdf type="bumpmap">
+      <texture type="bitmap"><string name="filename" value="../../data/textures/height.png"/>
+        <boolean name="raw" value="true"/></texture>
+      <float name="scale" value="1"/>
+      <ref id="Base"/>
+    </bsdf>
+  </bsdf>
+  <shape type="rectangle" id="NormalRectangle"><ref id="Mapped"/></shape>
+  <shape type="disk" id="NormalDisk"><ref id="Mapped"/></shape>
+  <shape type="cube" id="NormalCube"><ref id="Mapped"/></shape>
+  <shape type="cylinder" id="NormalCylinder"><point name="p1" x="0" y="0" z="3"/><float name="radius" value="0.5"/><ref id="Mapped"/></shape>
+  <shape type="sphere" id="NormalSphere"><ref id="Mapped"/></shape>
+  <shape type="obj" id="NormalObj"><string name="filename" value="data/quad_facing_z.obj"/><ref id="Mapped"/></shape>
+  <shape type="obj" id="NormalObjUnflipped"><string name="filename" value="data/quad_facing_z.obj"/><boolean name="flip_tex_coords" value="false"/><ref id="Mapped"/></shape>
+  <shape type="ply" id="NormalPly"><string name="filename" value="data/quad_uv.ply"/><ref id="Mapped"/></shape>
+  <shape type="ply" id="NormalPlyFlipped"><string name="filename" value="data/quad_uv.ply"/><boolean name="flip_tex_coords" value="true"/><ref id="Mapped"/></shape>
+  <shape type="rectangle" id="NormalRectangleMirrored"><transform name="to_world"><scale x="-1" y="1" z="1"/></transform><ref id="Mapped"/></shape>
+  <shape type="obj" id="NormalObjMirrored"><string name="filename" value="data/quad_facing_z.obj"/><transform name="to_world"><scale x="-1" y="1" z="1"/></transform><ref id="Mapped"/></shape>
+  <shape type="obj" id="NormalObjFlatMirrored"><string name="filename" value="data/quad.obj"/><transform name="to_world"><scale x="-1" y="1" z="1"/></transform><ref id="Mapped"/></shape>
+  <shape type="sphere" id="NormalSphereMirrored"><transform name="to_world"><scale x="-1" y="1" z="1"/></transform><ref id="Mapped"/></shape>
+  <shape type="rectangle" id="NormalRectangleFlipped"><boolean name="flip_normals" value="true"/><ref id="Mapped"/></shape>
+  <shape type="obj" id="NormalObjHalfMirrored"><string name="filename" value="data/half_mirrored_uv.obj"/><ref id="Mapped"/></shape>
+  <shape type="rectangle" id="BumpRectangle"><ref id="Bumpy"/></shape>
+  <shape type="disk" id="BumpDisk"><ref id="Bumpy"/></shape>
+  <shape type="cube" id="BumpCube"><ref id="Bumpy"/></shape>
+  <shape type="cylinder" id="BumpCylinder"><point name="p1" x="0" y="0" z="3"/><float name="radius" value="0.5"/><ref id="Bumpy"/></shape>
+  <shape type="sphere" id="BumpSphere"><ref id="Bumpy"/></shape>
+  <shape type="obj" id="BumpObj"><string name="filename" value="data/quad_facing_z.obj"/><ref id="Bumpy"/></shape>
+  <shape type="obj" id="BumpObjUnflipped"><string name="filename" value="data/quad_facing_z.obj"/><boolean name="flip_tex_coords" value="false"/><ref id="Bumpy"/></shape>
+  <shape type="ply" id="BumpPly"><string name="filename" value="data/quad_uv.ply"/><ref id="Bumpy"/></shape>
+  <shape type="ply" id="BumpPlyFlipped"><string name="filename" value="data/quad_uv.ply"/><boolean name="flip_tex_coords" value="true"/><ref id="Bumpy"/></shape>
+  <shape type="rectangle" id="BumpRectangleMirrored"><transform name="to_world"><scale x="-1" y="1" z="1"/></transform><ref id="Bumpy"/></shape>
+  <shape type="rectangle" id="BumpRectangleLarge"><transform name="to_world"><scale x="10" y="10" z="10"/></transform><ref id="Bumpy"/></shape>
+  <shape type="rectangle" id="BumpRectangleWide"><transform name="to_world"><scale x="10" y="1" z="1"/></transform><ref id="Bumpy"/></shape>
+  <shape type="cube" id="PlainCube"><ref id="Base"/></shape>
+  <shape type="rectangle" id="BlendWide"><transform name="to_world"><scale x="10" y="1" z="1"/></transform><ref id="Blend"/></shape>
+  <shape type="cube" id="NormalGlowingCube"><ref id="Mapped"/><emitter type="area"><rgb name="radiance" value="1, 1, 1"/></emitter></shape>
+  <shape type="rectangle" id="BumpGlowingWide"><transform name="to_world"><scale x="10" y="1" z="1"/></transform><ref id="Bumpy"/><emitter type="area"><rgb name="radiance" value="1, 1, 1"/></emitter></shape>
+  <shape type="shapegroup" id="Group">
+    <shape type="rectangle" id="NormalPlaced"><ref id="Mapped"/></shape>
+    <shape type="rectangle" id="BumpPlaced"><ref id="Bumpy"/></shape>
+  </shape>
+  <shape type="instance"><transform name="to_world"><scale x="-1" y="1" z="1"/></transform><ref id="Group"/></shape>
+  <shape type="instance"><transform name="to_world"><scale x="-4" y="4" z="4"/></transform><ref id="Group"/></shape>
+</scene>

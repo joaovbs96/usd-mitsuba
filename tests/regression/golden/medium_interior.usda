@@ -1,0 +1,164 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary mitsuba = {
+            string[] dropped = ["line 20: the Beckmann distribution is rendered with OpenPBR's GGX; its alpha is mapped to the GGX alpha that fits the cosine-weighted lobe best (alpha / 1.1), and the tail is longer", "line 9: an interior medium is imported only inside a dielectric or roughdielectric bsdf; this one is not imported", "line 13: a heterogeneous medium is not imported", "line 9: an exterior medium is not imported (only interior media of dielectrics are)", "the scene has no supported sensor, so no camera is authored", "line 13: 1 <medium> element is not imported (only homogeneous media inside a dielectric are)"]
+            string version = "3.0.0"
+        }
+    }
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Scene"
+{
+    def Scope "Materials"
+    {
+        def Material "Default"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Default/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.5) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Glass_Juice"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Glass_Juice/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1, 1, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_ior = 1.3296317
+                float inputs:specular_roughness = 0
+                color3f inputs:transmission_color = (0.7788008, 0.60653067, 0.36787945) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:transmission_depth = 0.125
+                color3f inputs:transmission_scatter = (0.125, 0.125, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:transmission_scatter_anisotropy = 0.3
+                float inputs:transmission_weight = 1
+                token outputs:surface
+            }
+        }
+
+        def Material "roughdielectric_0_Ink"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/roughdielectric_0_Ink/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1, 1, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_ior = 1.5041833
+                float inputs:specular_roughness = 0.30151135
+                color3f inputs:transmission_color = (0.36787945, 0.36787945, 0.36787945) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:transmission_depth = 2
+                float inputs:transmission_weight = 1
+                token outputs:surface
+            }
+        }
+
+        def Material "diffuse_0"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/diffuse_0/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.5) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Glass"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Glass/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1, 1, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_ior = 1.3296317
+                float inputs:specular_roughness = 0
+                float inputs:transmission_weight = 1
+                token outputs:surface
+            }
+        }
+    }
+
+    def Scope "Shapes"
+    {
+        def Sphere "Drop" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+            rel material:binding = </Scene/Materials/Glass_Juice>
+            double radius = 1
+        }
+
+        def Cube "Bottle" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+            rel material:binding = </Scene/Materials/roughdielectric_0_Ink>
+            double size = 2
+        }
+
+        def Mesh "Wall" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/diffuse_0>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Sphere "Fog" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+            rel material:binding = </Scene/Materials/Glass>
+            double radius = 1
+        }
+    }
+}
+

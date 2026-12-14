@@ -1,0 +1,42 @@
+<scene version="3.0.0">
+  <shape type="ply" id="Painted">
+    <string name="filename" value="data/attributes.ply"/>
+    <bsdf type="diffuse">
+      <texture type="mesh_attribute" name="reflectance"><string name="name" value="vertex_color"/></texture>
+    </bsdf>
+  </shape>
+  <shape type="ply" id="Heat">
+    <string name="filename" value="data/attributes.ply"/>
+    <bsdf type="roughconductor">
+      <texture type="mesh_attribute" name="alpha">
+        <string name="name" value="vertex_temperature"/><float name="scale" value="0.5"/>
+      </texture>
+    </bsdf>
+  </shape>
+  <shape type="ply" id="Flow">
+    <string name="filename" value="data/attributes.ply"/>
+    <bsdf type="diffuse">
+      <texture type="mesh_attribute" name="reflectance"><string name="name" value="vertex_flow"/></texture>
+    </bsdf>
+  </shape>
+  <!-- The colour stored as color_0..2: Mitsuba calls it vertex_color too. -->
+  <shape type="ply" id="Channels">
+    <string name="filename" value="data/color_channels.ply"/>
+    <bsdf type="diffuse">
+      <texture type="mesh_attribute" name="reflectance"><string name="name" value="vertex_color"/></texture>
+    </bsdf>
+  </shape>
+  <!-- Face attributes are "uniform" primvars named face_<name>. -->
+  <shape type="ply" id="Faces">
+    <string name="filename" value="data/face_attributes.ply"/>
+    <bsdf type="diffuse">
+      <texture type="mesh_attribute" name="reflectance"><string name="name" value="face_color"/></texture>
+    </bsdf>
+  </shape>
+  <shape type="ply" id="FaceWeight">
+    <string name="filename" value="data/face_attributes.ply"/>
+    <bsdf type="roughconductor">
+      <texture type="mesh_attribute" name="alpha"><string name="name" value="face_weight"/></texture>
+    </bsdf>
+  </shape>
+</scene>

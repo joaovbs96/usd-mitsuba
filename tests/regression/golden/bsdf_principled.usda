@@ -1,0 +1,170 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary mitsuba = {
+            string[] dropped = ["line 2: the clearcoat of principled is mapped to OpenPBR's coat; its strength is an approximation", "line 16: diff_trans of principledthin is mapped to OpenPBR's thin-walled subsurface; the split between diffuse reflection and transmission is an approximation", 'line 23: a "principledthin" bsdf has 1 property that is not imported', "the scene has no supported sensor, so no camera is authored"]
+            string version = "3.0.0"
+        }
+    }
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Scene"
+{
+    def Scope "Materials"
+    {
+        def Material "Default"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Default/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.5) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Disney"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Disney/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.85262495, 0.31973436, 0.21315624) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:base_metalness = 0.3
+                float inputs:coat_darkening = 0
+                float inputs:coat_ior = 1.5
+                float inputs:coat_roughness = 0.22472206
+                float inputs:coat_weight = 0.15
+                color3f inputs:fuzz_color = (1.2009221, 0.9503458, 0.9002305) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:fuzz_weight = 0.4
+                color3f inputs:specular_color = (1.5023053, 0.8758645, 0.7505763) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_ior = 1.5789474
+                float inputs:specular_roughness = 0.4172595
+                float inputs:specular_roughness_anisotropy = 0.45
+                color3f inputs:transmission_color = (0.90620047, 0.5549322, 0.45310023) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:transmission_weight = 0.2
+                token outputs:surface
+            }
+        }
+
+        def Material "Leaf"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Leaf/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.2, 0.6, 0.1) (
+                    colorSpace = "lin_rec709"
+                )
+                bool inputs:geometry_thin_walled = 1
+                float inputs:specular_ior = 1.4
+                float inputs:specular_roughness = 0.6
+                color3f inputs:subsurface_color = (0.2, 0.6, 0.1) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:subsurface_scatter_anisotropy = 0.5
+                float inputs:subsurface_weight = 1
+                color3f inputs:transmission_color = (0.2, 0.6, 0.1) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:transmission_weight = 0.1
+                token outputs:surface
+            }
+        }
+
+        def Material "Curtain"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Curtain/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.9, 0.9, 0.9) (
+                    colorSpace = "lin_rec709"
+                )
+                bool inputs:geometry_thin_walled = 1
+                float inputs:specular_ior = 1.5
+                float inputs:specular_roughness = 0.5
+                token outputs:surface
+            }
+        }
+    }
+
+    def Scope "Shapes"
+    {
+        def Mesh "DisneyShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Disney>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "LeafShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Leaf>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "CurtainShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Curtain>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+    }
+}
+

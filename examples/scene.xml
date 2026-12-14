@@ -1,0 +1,57 @@
+<scene version="3.0.0">
+  <default name="spp" value="64"/>
+
+  <integrator type="path">
+    <integer name="max_depth" value="8"/>
+  </integrator>
+
+  <sensor type="perspective" id="Camera">
+    <float name="fov" value="40"/>
+    <transform name="to_world">
+      <lookat origin="0, 2, 8" target="0, 1, 0" up="0, 1, 0"/>
+    </transform>
+    <sampler type="independent">
+      <integer name="sample_count" value="$spp"/>
+    </sampler>
+    <film type="hdrfilm">
+      <integer name="width" value="320"/>
+      <integer name="height" value="240"/>
+    </film>
+  </sensor>
+
+  <bsdf type="diffuse" id="Grey">
+    <rgb name="reflectance" value="0.5, 0.5, 0.5"/>
+  </bsdf>
+
+  <shape type="rectangle" id="Floor">
+    <transform name="to_world">
+      <scale value="5"/>
+      <rotate x="1" angle="-90"/>
+    </transform>
+    <ref id="Grey"/>
+  </shape>
+
+  <shape type="sphere" id="Ball">
+    <point name="center" x="0" y="1" z="0"/>
+    <float name="radius" value="1"/>
+    <bsdf type="roughconductor">
+      <string name="material" value="Au"/>
+      <string name="distribution" value="ggx"/>
+      <float name="alpha" value="0.2"/>
+    </bsdf>
+  </shape>
+
+  <shape type="rectangle" id="Lamp">
+    <transform name="to_world">
+      <rotate x="1" angle="90"/>
+      <translate y="4"/>
+    </transform>
+    <emitter type="area">
+      <rgb name="radiance" value="10, 10, 10"/>
+    </emitter>
+  </shape>
+
+  <emitter type="constant">
+    <rgb name="radiance" value="0.1, 0.1, 0.1"/>
+  </emitter>
+</scene>

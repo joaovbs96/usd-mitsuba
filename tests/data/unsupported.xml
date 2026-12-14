@@ -1,0 +1,7 @@
+<scene version="3.0.0">
+  <sensor type="perspective">
+    <float name="fov" value="45"/>
+  </sensor>
+  <shape type="sphere" id="Ball"/>
+  <shape type="hair" id="Fur"/>
+</scene>

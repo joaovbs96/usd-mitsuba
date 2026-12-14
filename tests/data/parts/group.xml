@@ -1,0 +1,7 @@
+<scene version="3.0.0">
+  <shape type="shapegroup" id="Pair">
+    <shape type="cube"><transform name="to_world"><scale value="0.5"/></transform></shape>
+    <shape type="obj"><string name="filename" value="../meshes/tri.obj"/>
+      <transform name="to_world"><translate y="1"/></transform></shape>
+  </shape>
+</scene>

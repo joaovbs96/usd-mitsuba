@@ -1,0 +1,22 @@
+ply
+format ascii 1.0
+comment two faces with a colour (color_0..2) and a weight each
+element vertex 6
+property float x
+property float y
+property float z
+element face 2
+property list uchar int vertex_indices
+property float color_0
+property float color_1
+property float color_2
+property float weight
+end_header
+-1 -1 0
+0 -1 0
+0 1 0
+-1 1 0
+1 -1 0
+1 1 0
+4 0 1 2 3 1 0.5 0 0.25
+4 1 4 5 2 0 0.5 1 0.75

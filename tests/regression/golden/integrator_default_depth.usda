@@ -1,0 +1,93 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary mitsuba = {
+            string[] dropped = ["line 3: 1 <integrator> element is not imported (only max_depth is carried over, as a renderer hint; the integrator type and its other settings are not imported)"]
+            string version = "3.0.0"
+        }
+    }
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    renderSettingsPrimPath = "/Scene/Render/Settings"
+    upAxis = "Y"
+)
+
+def Xform "Scene"
+{
+    def Scope "Materials"
+    {
+        def Material "Default"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Default/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.5) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+    }
+
+    def Scope "Shapes"
+    {
+        def Cube "cube_0" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+            rel material:binding = </Scene/Materials/Default>
+            double size = 2
+        }
+    }
+
+    def Scope "Cameras"
+    {
+        def Camera "perspective_0"
+        {
+            float2 clippingRange = (0.01, 10000)
+            float focalLength = 49.454594
+            float horizontalAperture = 36
+            token projection = "perspective"
+            float verticalAperture = 36
+            matrix4d xformOp:transform = ( (-1, 0, 0, 0), (0, 1, 0, 0), (0, 0, -1, 0), (0, 0, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+
+    def Scope "Render"
+    {
+        def Scope "Products"
+        {
+            def RenderProduct "perspective_0"
+            {
+                rel camera = </Scene/Cameras/perspective_0>
+                rel orderedVars = </Scene/Render/Vars/color>
+                token productName = "perspective_0.exr"
+                uniform int2 resolution = (64, 64)
+            }
+        }
+
+        def RenderSettings "Settings"
+        {
+            rel camera = </Scene/Cameras/perspective_0>
+            uniform float pixelAspectRatio = 1
+            rel products = </Scene/Render/Products/perspective_0>
+            uniform int2 resolution = (64, 64)
+        }
+
+        def Scope "Vars"
+        {
+            def RenderVar "color"
+            {
+                uniform token dataType = "color3f"
+                uniform string sourceName = "color"
+            }
+        }
+    }
+}
+

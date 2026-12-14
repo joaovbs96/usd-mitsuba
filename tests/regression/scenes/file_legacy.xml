@@ -1,0 +1,11 @@
+<scene version="0.5.0">
+  <sensor type="perspective">
+    <float name="fov" value="50"/>
+    <string name="fovAxis" value="smaller"/>
+    <transform name="toWorld"><lookAt origin="0, 0, 5" target="0, 0, 0" up="0, 1, 0"/></transform>
+  </sensor>
+  <bsdf type="diffuse" id="Old"><rgb name="diffuseReflectance" value="0.6"/></bsdf>
+  <bsdf type="roughconductor" id="Copper"/>
+  <shape type="rectangle" id="Board"><ref id="Old"/><boolean name="flipNormals" value="true"/></shape>
+  <shape type="rectangle" id="Penny"><ref id="Copper"/></shape>
+</scene>

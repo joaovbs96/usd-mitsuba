@@ -1,0 +1,7 @@
+<scene version="3.0.0">
+  <integrator type="path"/>
+  <sensor type="perspective">
+    <float name="fov" value="45"/>
+  </sensor>
+  <shape type="rectangle"/>
+</scene>

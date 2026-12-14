@@ -1,0 +1,80 @@
+<scene version="3.0.0">
+  <default name="spp" value="16"/>
+  <default name="res" value="320"/>
+  <integrator type="path"/>
+  <sensor type="perspective" id="Main">
+    <float name="fov" value="40"/>
+    <string name="fov_axis" value="y"/>
+    <float name="near_clip" value="0.1"/>
+    <transform name="to_world">
+      <lookat origin="0, 2, 8" target="0, 1, 0" up="0, 1, 0"/>
+    </transform>
+    <sampler type="independent"><integer name="sample_count" value="$spp"/></sampler>
+    <film type="hdrfilm">
+      <integer name="width" value="$res"/>
+      <integer name="height" value="240"/>
+    </film>
+  </sensor>
+  <sensor type="thinlens" id="Lens">
+    <string name="focal_length" value="50mm"/>
+    <float name="aperture_radius" value="0.1"/>
+    <float name="focus_distance" value="7"/>
+    <transform name="to_world">
+      <translate x="1" y="2" z="9"/>
+      <rotate y="1" angle="180"/>
+    </transform>
+  </sensor>
+  <bsdf type="twosided" id="Two">
+    <bsdf type="diffuse"><rgb name="reflectance" value="0.5"/></bsdf>
+  </bsdf>
+  <shape type="rectangle" id="Floor">
+    <transform name="to_world">
+      <rotate x="1" angle="-90"/>
+      <scale value="5"/>
+    </transform>
+    <ref id="Two"/>
+  </shape>
+  <shape type="cube" id="Box">
+    <transform name="to_world">
+      <scale x="0.5" y="1" z="0.5"/>
+      <translate x="-2" y="1" z="0"/>
+    </transform>
+  </shape>
+  <shape type="sphere">
+    <point name="center" x="2" y="1" z="0"/>
+    <float name="radius" value="1"/>
+  </shape>
+  <shape type="sphere" id="Ellipsoid">
+    <transform name="to_world">
+      <scale x="1" y="0.5" z="1"/>
+      <translate y="3"/>
+    </transform>
+  </shape>
+  <shape type="disk">
+    <transform name="to_world"><translate y="0.01"/></transform>
+  </shape>
+  <shape type="cylinder">
+    <point name="p0" x="0" y="0" z="-3"/>
+    <point name="p1" x="0" y="2" z="-3"/>
+    <float name="radius" value="0.25"/>
+  </shape>
+  <shape type="obj" id="Tri">
+    <string name="filename" value="meshes/tri.obj"/>
+    <boolean name="flip_normals" value="true"/>
+    <transform name="to_world"><translate x="-1" y="0.5" z="2"/></transform>
+  </shape>
+  <shape type="ply" id="Quad">
+    <string name="filename" value="meshes/quad.ply"/>
+    <boolean name="face_normals" value="true"/>
+    <transform name="to_world"><translate x="1" y="0.5" z="2"/></transform>
+  </shape>
+  <shape type="rectangle" id="Light">
+    <transform name="to_world"><translate y="4"/></transform>
+    <emitter type="area"><rgb name="radiance" value="10"/></emitter>
+  </shape>
+  <shape type="serialized" id="Packed">
+    <string name="filename" value="meshes/two.serialized"/>
+    <integer name="shape_index" value="1"/>
+    <transform name="to_world"><translate x="3" y="0.5" z="2"/></transform>
+  </shape>
+</scene>

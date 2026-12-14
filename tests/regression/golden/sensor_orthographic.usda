@@ -1,0 +1,115 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary mitsuba = {
+            string[] dropped = ["line 13: the orthographic window's aspect ratio is not the film's (to_world scales x and y differently); hosts that conform the aperture to the image stretch or crop it"]
+            string version = "3.0.0"
+        }
+    }
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    renderSettingsPrimPath = "/Scene/Render/Settings"
+    upAxis = "Y"
+)
+
+def Xform "Scene"
+{
+    def Scope "Materials"
+    {
+        def Material "Default"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Default/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.5) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+    }
+
+    def Scope "Shapes"
+    {
+        def Sphere "sphere_0" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+            rel material:binding = </Scene/Materials/Default>
+            double radius = 1
+        }
+    }
+
+    def Scope "Cameras"
+    {
+        def Camera "Top"
+        {
+            float2 clippingRange = (1, 20.5)
+            float focalLength = 50
+            float horizontalAperture = 60
+            token projection = "orthographic"
+            float verticalAperture = 30
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 10, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "Stretched"
+        {
+            float2 clippingRange = (0.01, 10000)
+            float focalLength = 50
+            float horizontalAperture = 40
+            token projection = "orthographic"
+            float verticalAperture = 20
+            matrix4d xformOp:transform = ( (-1, 0, 0, 0), (0, 1, 0, 0), (0, 0, -1, 0), (0, 0, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+
+    def Scope "Render"
+    {
+        def Scope "Products"
+        {
+            def RenderProduct "Top"
+            {
+                rel camera = </Scene/Cameras/Top>
+                rel orderedVars = </Scene/Render/Vars/color>
+                token productName = "Top.exr"
+                uniform int2 resolution = (800, 400)
+            }
+
+            def RenderProduct "Stretched"
+            {
+                rel camera = </Scene/Cameras/Stretched>
+                rel orderedVars = </Scene/Render/Vars/color>
+                token productName = "Stretched.exr"
+                uniform int2 resolution = (100, 100)
+            }
+        }
+
+        def RenderSettings "Settings"
+        {
+            rel camera = </Scene/Cameras/Top>
+            uniform float pixelAspectRatio = 1
+            rel products = [
+                </Scene/Render/Products/Top>,
+                </Scene/Render/Products/Stretched>,
+            ]
+            uniform int2 resolution = (800, 400)
+        }
+
+        def Scope "Vars"
+        {
+            def RenderVar "color"
+            {
+                uniform token dataType = "color3f"
+                uniform string sourceName = "color"
+            }
+        }
+    }
+}
+

@@ -1,0 +1,3 @@
+<robot name="not_a_scene">
+  <link name="base"/>
+</robot>

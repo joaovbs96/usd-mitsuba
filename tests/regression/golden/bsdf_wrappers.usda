@@ -1,0 +1,340 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary mitsuba = {
+            string[] dropped = ["the scene has no supported sensor, so no camera is authored"]
+            string version = "3.0.0"
+        }
+    }
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Scene"
+{
+    def Scope "Materials"
+    {
+        def Material "Default"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Default/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.5) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "TwoSided"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/TwoSided/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.2) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Cutout"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Cutout/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.2) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:geometry_opacity = 0.25
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Blend"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Blend/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_mix_surfaceshader"
+                token inputs:bg.connect = </Scene/Materials/Blend/Surface_bg.outputs:surface>
+                token inputs:fg.connect = </Scene/Materials/Blend/Surface_fg.outputs:surface>
+                float inputs:mix = 0.3
+                token outputs:surface
+            }
+
+            def Shader "Surface_bg"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.2) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+
+            def Shader "Surface_fg"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1, 1, 1) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:base_metalness = 1
+                float inputs:specular_roughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Bumpy"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Bumpy/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.2) (
+                    colorSpace = "lin_rec709"
+                )
+                float3 inputs:geometry_normal.connect = </Scene/Materials/Bumpy/geometry_normal_bump.outputs:out>
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+
+            def Shader "geometry_normal_bump_height_image"
+            {
+                uniform token info:id = "ND_image_color3"
+                asset inputs:file = @${TESTS}/data/textures/height.png@ (
+                    colorSpace = "raw"
+                )
+                float2 inputs:texcoord.connect = </Scene/Materials/Bumpy/TexCoord.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "periodic"
+                color3f outputs:out
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "ND_geompropvalue_vector2"
+                string inputs:geomprop = "st"
+                float2 outputs:out
+            }
+
+            def Shader "geometry_normal_bump_height_image_luminance_rgb"
+            {
+                uniform token info:id = "ND_luminance_color3"
+                color3f inputs:in.connect = </Scene/Materials/Bumpy/geometry_normal_bump_height_image.outputs:out>
+                color3f inputs:lumacoeffs = (0.2126, 0.7152, 0.0722)
+                color3f outputs:out
+            }
+
+            def Shader "geometry_normal_bump_height_image_luminance"
+            {
+                uniform token info:id = "ND_extract_color3"
+                color3f inputs:in.connect = </Scene/Materials/Bumpy/geometry_normal_bump_height_image_luminance_rgb.outputs:out>
+                int inputs:index = 0
+                float outputs:out
+            }
+
+            def Shader "geometry_normal_bump"
+            {
+                uniform token info:id = "ND_bump_vector3"
+                float inputs:height.connect = </Scene/Materials/Bumpy/geometry_normal_bump_height_image_luminance.outputs:out>
+                float inputs:scale = 4
+                float3 outputs:out
+            }
+        }
+
+        def Material "Mapped"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Mapped/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5, 0.5, 0.2) (
+                    colorSpace = "lin_rec709"
+                )
+                float3 inputs:geometry_normal.connect = </Scene/Materials/Mapped/geometry_normal_normal_map.outputs:out>
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+
+            def Shader "geometry_normal_normal_map_in_image"
+            {
+                uniform token info:id = "ND_image_vector3"
+                asset inputs:file = @${TESTS}/data/textures/normal.png@ (
+                    colorSpace = "raw"
+                )
+                float2 inputs:texcoord.connect = </Scene/Materials/Mapped/TexCoord.outputs:out>
+                string inputs:uaddressmode = "periodic"
+                string inputs:vaddressmode = "periodic"
+                float3 outputs:out
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "ND_geompropvalue_vector2"
+                string inputs:geomprop = "st"
+                float2 outputs:out
+            }
+
+            def Shader "geometry_normal_normal_map"
+            {
+                uniform token info:id = "ND_normalmap_vector2"
+                float3 inputs:in.connect = </Scene/Materials/Mapped/geometry_normal_normal_map_in_image.outputs:out>
+                float2 inputs:scale = (1, -1)
+                float3 outputs:out
+            }
+        }
+
+        def Material "Lacquer"
+        {
+            token outputs:mtlx:surface.connect = </Scene/Materials/Lacquer/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.37313804, 0.37313804, 0.17134956) (
+                    colorSpace = "lin_rec709"
+                )
+                color3f inputs:coat_color = (0.9048374, 0.8187308, 0.7408182) (
+                    colorSpace = "lin_rec709"
+                )
+                float inputs:coat_ior = 1.5041833
+                float inputs:coat_roughness = 0.21320072
+                float inputs:coat_weight = 1
+                float inputs:specular_weight = 0
+                token outputs:surface
+            }
+        }
+    }
+
+    def Scope "Shapes"
+    {
+        def Mesh "TwoSidedShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/TwoSided>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "CutoutShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Cutout>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "BlendShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Blend>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "BumpyShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Bumpy>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "MappedShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Mapped>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "LacquerShape" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 0
+            float3[] extent = [(-1, -1, 0), (1, 1, 0)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </Scene/Materials/Lacquer>
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                interpolation = "faceVarying"
+            )
+            point3f[] points = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)]
+            texCoord2f[] primvars:st = [(0, 1), (1, 1), (1, 0), (0, 0)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+    }
+}
+

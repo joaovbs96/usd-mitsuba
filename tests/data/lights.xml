@@ -1,0 +1,60 @@
+<scene version="3.0.0">
+  <sensor type="perspective" id="Main">
+    <float name="fov" value="40"/>
+    <transform name="to_world">
+      <lookat origin="0, 2, 8" target="0, 1, 0" up="0, 1, 0"/>
+    </transform>
+    <film type="hdrfilm">
+      <integer name="width" value="160"/>
+      <integer name="height" value="120"/>
+    </film>
+  </sensor>
+  <shape type="rectangle" id="Panel">
+    <transform name="to_world">
+      <scale x="2" y="0.5" z="1"/>
+      <rotate x="1" angle="90"/>
+      <translate y="4"/>
+    </transform>
+    <emitter type="area">
+      <rgb name="radiance" value="10, 20, 30"/>
+    </emitter>
+  </shape>
+  <shape type="sphere" id="Bulb">
+    <point name="center" x="2" y="3" z="0"/>
+    <float name="radius" value="0.5"/>
+    <emitter type="area">
+      <spectrum name="radiance" value="40"/>
+    </emitter>
+  </shape>
+  <shape type="cube" id="Plain"/>
+  <emitter type="point" id="Lamp">
+    <point name="position" x="0" y="3" z="3"/>
+    <rgb name="intensity" value="20, 10, 5"/>
+  </emitter>
+  <emitter type="spot" id="Beam">
+    <transform name="to_world">
+      <lookat origin="0, 5, 0" target="0, 0, 0" up="0, 0, 1"/>
+    </transform>
+    <rgb name="intensity" value="100"/>
+    <float name="cutoff_angle" value="30"/>
+    <float name="beam_width" value="20"/>
+  </emitter>
+  <emitter type="directional" id="Sun">
+    <vector name="direction" x="0" y="-1" z="-1"/>
+    <rgb name="irradiance" value="2"/>
+  </emitter>
+  <emitter type="constant" id="Sky">
+    <rgb name="radiance" value="0.1"/>
+  </emitter>
+  <emitter type="envmap" id="Env">
+    <string name="filename" value="textures/sky.hdr"/>
+    <float name="scale" value="2"/>
+    <transform name="to_world">
+      <rotate y="1" angle="90"/>
+    </transform>
+  </emitter>
+  <emitter type="sunsky" id="Atmosphere">
+    <vector name="sun_direction" x="0" y="1" z="0"/>
+  </emitter>
+  <emitter type="projector"/>
+</scene>
